@@ -8,7 +8,7 @@ public class StartButton : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //If button is clicked, change scene to competition arena
+        
     }
 
     // Update is called once per frame
@@ -19,6 +19,16 @@ public class StartButton : MonoBehaviour
 
     public void StartClick()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(2);
+    }
+
+    public void LoadScene(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
+    }
+
+    public void LoadPanel()
+    {
+
     }
 }
