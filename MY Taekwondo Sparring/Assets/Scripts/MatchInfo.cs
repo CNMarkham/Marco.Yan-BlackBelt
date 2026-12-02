@@ -21,3 +21,4 @@ public class MatchInfo : MonoBehaviour
 
 //Invoke = calling a function after a specific amount of time
 //Coroutine = delaying things at specific points in a function
+//Gameplay Loop = actions that the player must repeat to participate in the game
