@@ -7,7 +7,8 @@ public class MatchInfo : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        //Set each round timer to 90 seconds
+        //Set each rest timer to 60 seconds
     }
 
     // Update is called once per frame
@@ -22,3 +23,4 @@ public class MatchInfo : MonoBehaviour
 //Invoke = calling a function after a specific amount of time
 //Coroutine = delaying things at specific points in a function
 //Gameplay Loop = actions that the player must repeat to participate in the game
+//Signposting = the use of words, imagery, visual and audio cues to help guide players through the game

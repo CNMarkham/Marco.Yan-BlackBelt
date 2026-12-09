@@ -2,13 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class Button : MonoBehaviour
 {
+    public float timer = 90;
     public GameObject PauseButton;
     public GameObject PausePanel;
     public GameObject PlayerScoreboard;
     public GameObject OpponentScoreboard;
+    //public GameObject Round2StartButton;
+    public TextMeshProUGUI timerText;
     // Start is called before the first frame update
     void Start()
     {
@@ -16,13 +20,26 @@ public class Button : MonoBehaviour
         PausePanel.SetActive(false);
         PlayerScoreboard.SetActive(true);
         OpponentScoreboard.SetActive(true);
+        //Round2StartButton.SetActive(false);
         Time.timeScale = 1;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        timer -= Time.deltaTime;
+        //timerText.text = Mathf.FloorToInt(timer).ToString();
+        float displayTime = Mathf.Max(0, timer);
+
+        int minutes = Mathf.FloorToInt(displayTime / 60);
+        int seconds = Mathf.FloorToInt(displayTime % 60);
+
+        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        if (timer <= 0)
+        {
+            Time.timeScale = 0;
+            //Invoke("Round2", 3);
+        }
     }
 
     public void StartClick()
@@ -56,8 +73,8 @@ public class Button : MonoBehaviour
         Time.timeScale = 1;
     }
 
-    public void LoadPanel()
-    {
-        
-    }
+    //public void Round2()
+    //{
+        //Round2StartButton.SetActive(true);
+    //}
 }
